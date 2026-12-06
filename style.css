@@ -1,0 +1,129 @@
+/* ===== Warna & font (ubah di sini, otomatis berubah di seluruh halaman) ===== */
+:root {
+    --ink: #14213d;        /* biru tua */
+    --ink-soft: #1f3158;
+    --paper: #f7f5f0;      /* putih hangat untuk bagian terang */
+    --accent: #ffb703;     /* kuning */
+    --text: #1d2433;
+    --muted: #5d6578;
+    --font-head: "Bricolage Grotesque", system-ui, sans-serif;
+    --font-body: "Figtree", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+body {
+    font-family: var(--font-body);
+    color: var(--text);
+    background: var(--paper);
+    line-height: 1.6;
+}
+
+.container { width: min(1000px, 90%); margin: 0 auto; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+
+/* ===== Header ===== */
+#header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--ink);
+    color: #fff;
+}
+.header-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+}
+.logo { height: 36px; }
+#navbar { display: flex; gap: 28px; }
+#navbar a { font-weight: 500; padding: 6px 0; border-bottom: 2px solid transparent; transition: border-color .2s; }
+#navbar a:hover, #navbar a:focus-visible { border-color: var(--accent); outline: none; }
+
+/* ===== Home ===== */
+#home {
+    background: var(--ink);
+    color: #fff;
+    padding: 80px 0 96px;
+}
+.home-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 56px;
+}
+#photo-profile {
+    width: 260px;
+    height: 260px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid var(--accent);
+}
+.home-text h1 {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+.home-text p { font-size: 1.15rem; color: #d5dbea; max-width: 46ch; }
+.socials { display: flex; gap: 14px; margin-top: 28px; }
+.socials a {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--ink-soft);
+    transition: background .2s;
+}
+.socials a:hover, .socials a:focus-visible { background: var(--accent); outline: none; }
+.socials img { width: 22px; height: 22px; }
+
+/* ===== Section umum ===== */
+section:not(#home) { padding: 72px 0; }
+section h2 {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 2.2rem;
+    color: var(--ink);
+    margin-bottom: 32px;
+}
+.muted { color: var(--muted); max-width: 55ch; }
+#biodata { background: #fff; }
+#projects { background: #fff; }
+
+/* ===== Education (timeline: urutan waktu) ===== */
+.timeline {
+    border-left: 3px solid var(--ink);
+    padding-left: 32px;
+    display: grid;
+    gap: 32px;
+}
+.education-item { position: relative; }
+.education-item::before {
+    content: "";
+    position: absolute;
+    left: -42px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--ink);
+}
+.year { color: var(--muted); font-weight: 600; font-size: .95rem; }
+.education-item h3 { font-family: var(--font-head); font-size: 1.4rem; color: var(--ink); }
+
+/* ===== HP / layar kecil ===== */
+@media (max-width: 720px) {
+    .home-wrapper { flex-direction: column; text-align: center; gap: 32px; }
+    .home-text p { margin: 0 auto; }
+    .socials { justify-content: center; }
+    #navbar { gap: 16px; font-size: .9rem; }
+    #photo-profile { width: 200px; height: 200px; }
+}
